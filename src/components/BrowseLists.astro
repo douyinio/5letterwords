@@ -1,0 +1,68 @@
+---
+import { ALPHABET, LENGTHS, listPath, type ListKind } from '../lib/site';
+import { hasList, listExists, prefixCounts, suffixCounts } from '../lib/words';
+interface Props { len: number; currentStart?: string; currentEnd?: string; currentContain?: string; prefixLetter?: string; kind?: ListKind; value?: string; }
+const { len, currentStart, currentEnd, currentContain, prefixLetter, kind, value } = Astro.props;
+const starts = ALPHABET.filter((l) => hasList(len, 'start', l));
+const ends = ALPHABET.filter((l) => hasList(len, 'end', l));
+const contains = ALPHABET.filter((l) => hasList(len, 'contain', l));
+const prefixes = prefixLetter ? prefixCounts(len, prefixLetter) : [];
+// Endings (ER, ED, ING...) that finish in this page's last letter.
+const suffixLetter = kind === 'end' && value ? value[value.length - 1] : undefined;
+const suffixes = suffixLetter ? suffixCounts(len, suffixLetter) : [];
+// Same list for the other word lengths (e.g. 4 / 6 / 7 letter words starting with CO), only where that page is actually generated.
+const kindText = kind === 'start' ? 'starting with' : kind === 'end' ? 'ending in' : 'containing';
+const others = kind && kind !== 'set' && value ? LENGTHS.filter((n) => n !== len && listExists(n, kind, value)) : [];
+---
+<section class="browse card block" aria-labelledby="browse-title">
+  <p class="eyebrow" id="browse-title">Browse {len} letter words</p>
+  <h2>{len} letter words by first letter</h2>
+  <ul class="letter-grid">
+    {starts.map((l) => (
+      <li>{l === currentStart ? <span class="current">{l.toUpperCase()}</span> : <a href={listPath(len, 'start', l)}>{l.toUpperCase()}</a>}</li>
+    ))}
+  </ul>
+  <h2>{len} letter words by last letter</h2>
+  <ul class="letter-grid">
+    {ends.map((l) => (
+      <li>{l === currentEnd ? <span class="current">{l.toUpperCase()}</span> : <a href={listPath(len, 'end', l)}>{l.toUpperCase()}</a>}</li>
+    ))}
+  </ul>
+  <h2>{len} letter words containing a letter</h2>
+  <ul class="letter-grid">
+    {contains.map((l) => (
+      <li>{l === currentContain ? <span class="current">{l.toUpperCase()}</span> : <a href={listPath(len, 'contain', l)}>{l.toUpperCase()}</a>}</li>
+    ))}
+  </ul>
+  {prefixes.length > 0 && (
+    <>
+      <h2>{len} letter words starting {prefixLetter!.toUpperCase()} + one more letter</h2>
+      <ul class="prefix-grid">
+        {prefixes.map(({ prefix, n }) => (
+          <li><a href={listPath(len, 'start', prefix)} data-count={n}>{prefix.toUpperCase()}</a></li>
+        ))}
+      </ul>
+    </>
+  )}
+  {suffixes.length > 0 && (
+    <>
+      <h2>{len} letter words ending in {suffixLetter!.toUpperCase()}: common endings</h2>
+      <ul class="prefix-grid">
+        {suffixes.map(({ suffix, n }) => (
+          <li><a href={listPath(len, 'end', suffix)} data-count={n}>{suffix.toUpperCase()}</a></li>
+        ))}
+      </ul>
+    </>
+  )}
+  {others.length > 0 && (
+    <>
+      <h2>Other word lengths {kindText} {value!.toUpperCase()}</h2>
+      <ul class="prefix-grid">
+        {others.map((n) => (
+          <li><a href={listPath(n, kind!, value!)}>{n} letter words {kindText} {value!.toUpperCase()}</a></li>
+        ))}
+      </ul>
+    </>
+  )}
+  <p class="all-lists"><a href="/word-lists">All word lists — every length, every letter</a></p>
+</section>

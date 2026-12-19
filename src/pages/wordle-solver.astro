@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FinderBlock from '../components/FinderBlock.astro';
+import BrowseLists from '../components/BrowseLists.astro';
+import WordleHelper from '../components/game/WordleHelper';
+import { MORE_TOOLS } from '../lib/site';
+import { TOOL_PAGES } from '../lib/copy';
+import { dictionariesFor, fmt, getData, commonWords } from '../lib/words';
+import { BUILD_DATE, abs } from '../lib/site';
+
+const info = TOOL_PAGES['wordle-solver'];
+const has = dictionariesFor(5).includes('wordle-answers');
+const dictionary = has ? 'wordle-answers' : 'all';
+const n = has ? getData(5).sets['wordle-answers'].size : commonWords(5).length;
+const description = `Enter your tiles and narrow ${fmt(n)} everyday 5 letter words to those that still fit, with next-guess ideas from five letter words.`;
+const appLd = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Wordle Solver', url: abs('/wordle-solver'), description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', inLanguage: 'en', isAccessibleForFree: true, dateModified: BUILD_DATE, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${abs('/')}#organization` } };
+---
+<BaseLayout title="Wordle Solver: Find Every Possible Answer from Your Clues" crumb="Wordle Solver" description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(appLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: info.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })} />
+  </Fragment>
+  <div class="container page">
+    <header class="page-head"><h1>Wordle Solver</h1><p>{description}</p></header>
+    <WordleHelper client:load />
+    <h2 class="section-title">Prefer filters? Use the full solver</h2>
+    <FinderBlock len={5} dictionary={dictionary} statusLabel="Likely answers" pageSize={48} sample />
+    <section class="more-tools" aria-labelledby="more-tools-title">
+      <h2 id="more-tools-title">More Word Tools</h2>
+      <ul class="tool-cards tool-cards-wide">
+        {MORE_TOOLS.filter((t) => t.href !== '/wordle-solver').map((t) => <li><a href={t.href}><strong>{t.label}</strong><span>{t.hint}</span></a></li>)}
+      </ul>
+    </section>
+    <div class="blocks">
+    <section class="card block" aria-label="How the Wordle Solver works">
+      <h2>How the Wordle Solver works</h2>
+      <p>The solver goes through every five-letter word and keeps only those that agree with the clues from your board. Play your guess in <a href="/wordle">Wordle</a>, then copy the result into the three rows above.</p>
+      <ul>
+        <li>A <strong>green</strong> tile goes into <strong>Right spot</strong>, in the slot it occupies.</li>
+        <li>A <strong>yellow</strong> tile goes into <strong>Wrong spot</strong>.</li>
+        <li>A <strong>grey</strong> tile goes into <strong>Not in the word</strong>.</li>
+      </ul>
+      <p>Press <strong>Search</strong> and you see every word still consistent with the board — usually a handful after two guesses. You get the shortlist and make the choice yourself, which is the difference between a hint and a spoiler.</p>
+    </section>
+    <section class="card block" aria-label="Specifications">
+      <h2>Specifications</h2>
+      <ul>
+        <li>Shortlist possible answers in seconds</li>
+        <li>Filter by correct, misplaced and excluded letters</li>
+        <li>Handles repeated letters with Count repeats</li>
+        <li>Works on desktop and mobile</li>
+      </ul>
+    </section>
+    <section class="faq card block" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      {info.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </section>
+    </div>
+  </div>
+</BaseLayout>

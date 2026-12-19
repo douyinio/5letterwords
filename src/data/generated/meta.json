@@ -1,0 +1,38 @@
+{
+  "total": 75943,
+  "dictionaries": [
+    "standard"
+  ],
+  "lengths": {
+    "3": {
+      "count": 1324,
+      "sets": {
+        "standard": 972
+      }
+    },
+    "4": {
+      "count": 5569,
+      "sets": {
+        "standard": 3903
+      }
+    },
+    "5": {
+      "count": 12772,
+      "sets": {
+        "standard": 8636
+      }
+    },
+    "6": {
+      "count": 22637,
+      "sets": {
+        "standard": 15232
+      }
+    },
+    "7": {
+      "count": 33641,
+      "sets": {
+        "standard": 23109
+      }
+    }
+  }
+}

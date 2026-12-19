@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Game } from '../lib/games';
+import WordGame from './game/WordGame';
+import CrosswordSolver from './finder/CrosswordSolver';
+import Unscrambler from './finder/Unscrambler';
+import { dictionariesFor } from '../lib/words';
+import { BUILD_DATE, abs } from '../lib/site';
+interface Props { game: Game; }
+const { game } = Astro.props;
+// Games we ship ourselves (no third-party embed needed).
+const PLAYABLE: Record<string, { boards: 1 | 2 | 4; max: number }> = { wordle: { boards: 1, max: 6 }, dordle: { boards: 2, max: 7 }, quordle: { boards: 4, max: 9 } };
+const play = PLAYABLE[game.slug];
+const appLd = { '@context': 'https://schema.org', '@type': 'WebApplication', name: game.title, url: abs(`/${game.slug}`), description: game.description, applicationCategory: play ? 'GameApplication' : 'UtilitiesApplication', operatingSystem: 'Any (web browser)', inLanguage: 'en', isAccessibleForFree: true, dateModified: BUILD_DATE, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${abs('/')}#organization` } };
+const tool = game.slug === 'crossword' ? 'crossword' : game.slug === 'scrabble' ? 'scrabble' : null;
+---
+<BaseLayout title={game.seoTitle} crumb={game.title} description={game.description}>
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(appLd)} /></Fragment>
+  <div class="container page game-page" data-game={game.slug}>
+    <div class="game-card card">
+      {tool ? (
+        <div class="game-live game-tool">
+          {tool === 'crossword' ? <CrosswordSolver client:load /> : <Unscrambler client:load mode="unscramble" dictionaries={dictionariesFor(5)} />}
+        </div>
+      ) : play ? (
+        <div class="game-live"><WordGame client:only="react" slug={game.slug} boards={play.boards} maxGuesses={play.max} title={game.title} /></div>
+      ) : (
+      <div class="game-frame" data-frame data-embed={game.embedUrl}>
+        <div class="game-cover">
+          <div class="game-badge" aria-hidden="true">{game.title.slice(0, 1)}</div>
+          <p class="game-name">{game.title}</p>
+          <button type="button" class="btn btn-primary" data-play>Play</button>
+          <p class="game-note" data-note hidden>The game player is not configured yet. Set <code>embedUrl</code> for “{game.title}” in <code>src/lib/games.ts</code>.</p>
+        </div>
+      </div>
+      )}
+      <div class="game-bar">
+        <h1>{game.title}</h1>
+        <div class="game-actions">
+          <button type="button" class="chip-btn" data-like aria-pressed="false">Like</button>
+          <button type="button" class="chip-btn" data-share>Share</button>
+          <a class="chip-btn" href="/contact-us">Report a problem</a>
+          <button type="button" class="chip-btn" data-fullscreen>Full Screen</button>
+        </div>
+      </div>
+    </div>
+
+    <article class="prose game-copy" data-collapsible>
+      <h2>{game.tagline}</h2>
+      <p>{game.intro}</p>
+      <h3>{game.how.h}</h3>
+      <ul>{game.how.items.map((i) => <li>{i}</li>)}</ul>
+      <h3>Tips for better results</h3>
+      <ul>{game.tips.map((i) => <li>{i}</li>)}</ul>
+      <p>{game.closing}</p>
+    </article>
+    <button type="button" class="btn btn-more" data-more>Show more</button>
+
+
+    <dialog class="modal" data-share-modal>
+      <form method="dialog">
+        <h2>Share with your friends</h2>
+        <p><strong>{game.title}</strong></p>
+        <input type="text" readonly data-share-url aria-label="Link" />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" data-copy>Copy link</button>
+          <button class="btn btn-ghost" value="close">Close</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+</BaseLayout>
+<script>
+  const root = document.querySelector<HTMLElement>('.game-page');
+  if (root) {
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const slug = root.dataset.game!;
+    const frame = root.querySelector<HTMLElement>('[data-frame]');
+
+    root.querySelector('[data-play]')?.addEventListener('click', () => {
+      const url = frame?.dataset.embed;
+      if (!url || !frame) { q('[data-note]').hidden = false; return; }
+      const iframe = document.createElement('iframe');
+      iframe.src = url; iframe.title = 'Game'; iframe.allow = 'fullscreen; autoplay'; iframe.loading = 'lazy';
+      frame.replaceChildren(iframe);
+    });
+
+    const key = (k: string) => `5lw:game:${slug}:${k}`;
+    const wire = (sel: string, k: string) => {
+      const btn = q<HTMLButtonElement>(sel);
+      const set = (on: boolean) => { btn.setAttribute('aria-pressed', String(on)); btn.classList.toggle('on', on); };
+      try { set(localStorage.getItem(key(k)) === '1'); } catch { /* ignore */ }
+      btn.addEventListener('click', () => {
+        const on = btn.getAttribute('aria-pressed') !== 'true';
+        set(on);
+        try { localStorage.setItem(key(k), on ? '1' : '0'); } catch { /* ignore */ }
+      });
+    };
+    wire('[data-like]', 'like');
+
+    q('[data-fullscreen]').addEventListener('click', () => (frame ?? root.querySelector<HTMLElement>('.game-card'))?.requestFullscreen?.());
+    const share = q<HTMLDialogElement>('[data-share-modal]');
+    q('[data-share]').addEventListener('click', () => { q<HTMLInputElement>('[data-share-url]').value = location.href; share.showModal(); });
+    q('[data-copy]').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(location.href); (e.currentTarget as HTMLElement).textContent = 'Copied'; } catch { q<HTMLInputElement>('[data-share-url]').select(); }
+    });
+
+    const copy = q('[data-collapsible]');
+    const more = q<HTMLButtonElement>('[data-more]');
+    copy.classList.add('collapsed');
+    more.addEventListener('click', () => {
+      const collapsed = copy.classList.toggle('collapsed');
+      more.textContent = collapsed ? 'Show more' : 'Show less';
+    });
+  }
+</script>
