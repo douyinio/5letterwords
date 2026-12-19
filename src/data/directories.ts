@@ -82,7 +82,7 @@ export const DIRECTORIES: Directory[] = [
   { name: 'Nukkadly', href: 'https://nukkadly.com', src: 'https://nukkadly.com/live_on_nukkadly_white.png', alt: 'Live on Nukkadly', enabled: true },
   { name: 'ShowMySites', href: 'https://www.showmysites.com', src: 'https://www.showmysites.com/static/backlink/name_logo.webp', alt: 'Featured on ShowMySites', enabled: true },
   { name: 'BigKr', href: 'https://bigkr.com', src: 'https://bigkr.com/badge/badge_light.svg', alt: 'Featured on BigKr', enabled: true },
-  { name: 'Buildrship', href: 'https://buildrship.xyz/products/5letterwords', src: 'https://buildrship.xyz/assets/featured-on-buildrship-v2.png', alt: 'Featured on Buildrship', enabled: true },
+  { name: 'Buildrship', href: 'https://buildrship.xyz/products/5letterwords', src: 'https://buildrship.xyz/assets/featured-on-buildrship-v2.png', rel: 'nofollow noopener', alt: 'Featured on Buildrship', enabled: true },
   { name: 'LiftOff', href: 'https://lift-off.sh/p/5-letter-words', src: 'https://lift-off.sh/images/badges/badgeLaunchedLight.webp', alt: 'Featured on LiftOff', enabled: true },
   { name: 'CapyLaunch', href: 'https://capylaunch.com/tools/5letterwords', src: 'https://capylaunch.com/badge.svg?site=79f63c70-ae44-466f-8fb3-43cd88778582', alt: 'Featured on CapyLaunch', enabled: true },
 
