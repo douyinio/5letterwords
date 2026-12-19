@@ -86,6 +86,8 @@ export const DIRECTORIES: Directory[] = [
   { name: 'LiftOff', href: 'https://lift-off.sh/p/5-letter-words', src: 'https://lift-off.sh/images/badges/badgeLaunchedLight.webp', alt: 'Featured on LiftOff', enabled: true },
   { name: 'CapyLaunch', href: 'https://capylaunch.com/tools/5letterwords', src: 'https://capylaunch.com/badge.svg?site=79f63c70-ae44-466f-8fb3-43cd88778582', alt: 'Featured on CapyLaunch', enabled: true },
   { name: 'LarkLaunch', href: 'https://larklaunch.com/?ref=badge', src: 'https://larklaunch.com/badge/light.svg', alt: 'Featured on LarkLaunch', enabled: true },
+  { name: 'RacoonDr', href: 'https://racoondr.com/5letterwords.se', src: 'https://racoondr.com/badge/5letterwords.se?style=default&theme=dark&shape=rounded', alt: 'Domain Rating of 5letterwords.se', enabled: true },
+
 
 
 
