@@ -87,10 +87,17 @@ export const DIRECTORIES: Directory[] = [
   { name: 'CapyLaunch', href: 'https://capylaunch.com/tools/5letterwords', src: 'https://capylaunch.com/badge.svg?site=79f63c70-ae44-466f-8fb3-43cd88778582', alt: 'Featured on CapyLaunch', enabled: true },
   { name: 'LarkLaunch', href: 'https://larklaunch.com/?ref=badge', src: 'https://larklaunch.com/badge/light.svg', alt: 'Featured on LarkLaunch', enabled: true },
   { name: 'RacoonDr', href: 'https://racoondr.com/5letterwords.se', src: 'https://racoondr.com/badge/5letterwords.se?style=default&theme=dark&shape=rounded', alt: 'Domain Rating of 5letterwords.se', enabled: true },
+  { name: 'WorthToTry', href: 'https://worthtotry.com', src: 'https://worthtotry.com/badges/featured.png', alt: 'Featured on WorthToTry', enabled: true },
+  { name: 'LaunchIt', href: 'https://launchit.fast', src: 'https://launchit.fast/img/launching.svg', alt: 'Featured on LaunchIt', enabled: true },
+  { name: 'With Boost', href: 'https://sellwithboost.com', src: 'https://sellwithboost.com/badge/listing.svg', alt: 'Listed on Sell With boost', enabled: true },
+  { name: 'SaaSDB', href: 'https://saasdb.net', src: 'https://saasdb.net/badge/featured-light.svg', alt: 'Featured on SaaSDB', enabled: true },
+  { name: 'MediaProNet', href: 'https://mediapronet.com/?utm_source=5letterwords.se&utm_medium=badge', src: 'https://mediapronet.com/api/badge?style=classic', alt: 'mediapronet.com directory', enabled: true },
+  { name: 'NewTool', href: 'https://newtool.site/item/5-letter-word-finder?utm_source=5letterwords.se', src: 'https://newtool.site/badges/newtool-light.svg', alt: 'Featured on NewTool.site', enabled: true },
+  { name: 'LaunchAF', href: 'https://launchaf.com/', src: 'https://launchaf.com/api/badge/light?v=launchaf-blue-2026-2', alt: 'Featured on LaunchAF', enabled: true },
 
 
 
-
+  
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
   { name: 'Forg', href: 'https://forg.to', src: 'https://forg.to/api/badges/shipped/YOUR-SLUG?theme=dark&shape=rounded', alt: '5 Letter Words shipped on Forg', enabled: false, note: SUBMIT_FIRST },
   { name: 'ufind', href: 'https://ufind.best', src: 'https://ufind.best/badges/ufind-best-badge-light.svg', alt: '5 Letter Words featured on ufind.best', width: 136, enabled: false, note: SUBMIT_FIRST },
