@@ -85,9 +85,9 @@ export const DIRECTORIES: Directory[] = [
   { name: 'Buildrship', href: 'https://buildrship.xyz/products/5letterwords', src: 'https://buildrship.xyz/assets/featured-on-buildrship-v2.png', rel: 'nofollow noopener', alt: 'Featured on Buildrship', enabled: true },
   { name: 'LiftOff', href: 'https://lift-off.sh/p/5-letter-words', src: 'https://lift-off.sh/images/badges/badgeLaunchedLight.webp', alt: 'Featured on LiftOff', enabled: true },
   { name: 'CapyLaunch', href: 'https://capylaunch.com/tools/5letterwords', src: 'https://capylaunch.com/badge.svg?site=79f63c70-ae44-466f-8fb3-43cd88778582', alt: 'Featured on CapyLaunch', enabled: true },
+  { name: 'LarkLaunch', href: 'https://larklaunch.com/?ref=badge', src: 'https://larklaunch.com/badge/light.svg', alt: 'Featured on LarkLaunch', enabled: true },
 
 
-  
 
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
   { name: 'Forg', href: 'https://forg.to', src: 'https://forg.to/api/badges/shipped/YOUR-SLUG?theme=dark&shape=rounded', alt: '5 Letter Words shipped on Forg', enabled: false, note: SUBMIT_FIRST },
