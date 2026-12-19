@@ -95,9 +95,6 @@ export const DIRECTORIES: Directory[] = [
   { name: 'NewTool', href: 'https://newtool.site/item/5-letter-word-finder?utm_source=5letterwords.se', src: 'https://newtool.site/badges/newtool-light.svg', alt: 'Featured on NewTool.site', enabled: true },
   { name: 'LaunchAF', href: 'https://launchaf.com/', src: 'https://launchaf.com/api/badge/light?v=launchaf-blue-2026-2', alt: 'Featured on LaunchAF', enabled: true },
 
-
-
-  
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
   { name: 'Forg', href: 'https://forg.to', src: 'https://forg.to/api/badges/shipped/YOUR-SLUG?theme=dark&shape=rounded', alt: '5 Letter Words shipped on Forg', enabled: false, note: SUBMIT_FIRST },
   { name: 'ufind', href: 'https://ufind.best', src: 'https://ufind.best/badges/ufind-best-badge-light.svg', alt: '5 Letter Words featured on ufind.best', width: 136, enabled: false, note: SUBMIT_FIRST },
@@ -105,6 +102,8 @@ export const DIRECTORIES: Directory[] = [
   { name: 'Brick Launch', href: 'https://bricklaun.ch', src: 'https://bricklaun.ch/badge/brick-launch-badge-a-light.svg', alt: '5 Letter Words featured on Brick Launch', enabled: false, note: SUBMIT_FIRST },
   { name: 'NookSaaS', href: 'https://nooksaas.com', src: 'https://nooksaas.com/assets/images/badge.png', alt: '5 Letter Words on NookSaaS', enabled: false, note: SUBMIT_FIRST },
 ];
+
+
 
 /** Badges that are actually rendered. */
 export const activeDirectories = () => DIRECTORIES.filter((d) => d.enabled);
