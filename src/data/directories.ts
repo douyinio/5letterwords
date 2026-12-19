@@ -78,11 +78,16 @@ export const DIRECTORIES: Directory[] = [
   { name: 'TikuLaunch', href: 'https://tikulaunch.com/p/5-letter-word-finder', src: 'https://tikulaunch.com/badges/tikulaunch-badge-01.svg?theme=light', alt: 'Featured on TikuLaunch', enabled: true },
   { name: 'EasyDoFollow', href: 'https://easydofollow.dev/productivity/5-letter-words', src: 'https://easydofollow.dev/badge/easydofollow-badge-light.svg?theme=light', alt: 'Featured on EasyDoFollow', enabled: true },
   { name: 'PopWebTools', href: 'https://www.popwebtools.com', src: 'https://www.popwebtools.com/images/featured-badge-light.png', alt: 'Featured on PopWebTools', enabled: true },
-  { name: 'LaunchVault', href: 'https://www.launchvault.dev', src: 'https://www.launchvault.dev/images/badges/launch-vault-badge.svg', alt: 'Listed on LaunchVault', enabled: true },
   { name: 'Listmaro', href: 'https://listmaro.com', src: 'https://listmaro.com/badge.svg', alt: 'Featured on Listmaro', enabled: true },
   { name: 'Nukkadly', href: 'https://nukkadly.com', src: 'https://nukkadly.com/live_on_nukkadly_white.png', alt: 'Live on Nukkadly', enabled: true },
   { name: 'ShowMySites', href: 'https://www.showmysites.com', src: 'https://www.showmysites.com/static/backlink/name_logo.webp', alt: 'Featured on ShowMySites', enabled: true },
   { name: 'BigKr', href: 'https://bigkr.com', src: 'https://bigkr.com/badge/badge_light.svg', alt: 'Featured on BigKr', enabled: true },
+  { name: 'Buildrship', href: 'https://buildrship.xyz/products/5letterwords', src: 'https://buildrship.xyz/assets/featured-on-buildrship-v2.png', alt: 'Featured on Buildrship', enabled: true },
+  { name: 'LiftOff', href: 'https://lift-off.sh/p/5-letter-words', src: 'https://lift-off.sh/images/badges/badgeLaunchedLight.webp', alt: 'Featured on LiftOff', enabled: true },
+  { name: 'CapyLaunch', href: 'https://capylaunch.com/tools/5letterwords', src: 'https://capylaunch.com/badge.svg?site=79f63c70-ae44-466f-8fb3-43cd88778582', alt: 'Featured on CapyLaunch', enabled: true },
+
+
+  
 
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
   { name: 'Forg', href: 'https://forg.to', src: 'https://forg.to/api/badges/shipped/YOUR-SLUG?theme=dark&shape=rounded', alt: '5 Letter Words shipped on Forg', enabled: false, note: SUBMIT_FIRST },
