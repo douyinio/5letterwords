@@ -1,0 +1,58 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://analytics.ahrefs.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.googletagservices.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google.com https://*.googleusercontent.com https://*.googlesyndication.com https://*.doubleclick.net https://aiboom.tools https://aidirs.best https://aitrovex.com https://assets.dang.ai https://backlinkdirs.com https://bigkr.com https://bricklaun.ch https://cdn.openhunts.com https://circlesaasboard.com https://deeplaunch.io https://dofollow.tools https://easydofollow.dev https://fazier.com https://findly.tools https://firstlook.tools https://forg.to https://gets.tools https://launchigniter.com https://launchstreak.dev https://listmaro.com https://mydentify.com https://navfolders.com https://neeed.directory https://nicklaunches.com https://nooksaas.com https://noonlaunch.com https://nukkadly.com https://publishyoursaas.com https://saasbison.com https://saasgrow.app https://showmebest.ai https://startuptrusted.com https://submitmysaas.com https://super-launch.app https://superlaunchai.com https://superlaunchlist.com https://thesaasdir.com https://tikulaunch.com https://tooldirs.com https://toolfame.com https://toolroots.com https://twelve.tools https://ufind.best https://www.freeai.run https://www.launchvault.dev https://www.popwebtools.com https://www.showmysites.com https://xinquji.com; font-src 'self' data:; connect-src 'self' https://analytics.ahrefs.com https://en.wiktionary.org https://*.google-analytics.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://www.gstatic.com; frame-src 'self' https: ; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/data/words/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(png|webp|svg|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}
