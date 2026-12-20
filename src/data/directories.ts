@@ -94,7 +94,21 @@ export const DIRECTORIES: Directory[] = [
   { name: 'MediaProNet', href: 'https://mediapronet.com/?utm_source=5letterwords.se&utm_medium=badge', src: 'https://mediapronet.com/api/badge?style=classic', alt: 'mediapronet.com directory', enabled: true },
   { name: 'NewTool', href: 'https://newtool.site/item/5-letter-word-finder?utm_source=5letterwords.se', src: 'https://newtool.site/badges/newtool-light.svg', alt: 'Featured on NewTool.site', enabled: true },
   { name: 'LaunchAF', href: 'https://launchaf.com/', src: 'https://launchaf.com/api/badge/light?v=launchaf-blue-2026-2', alt: 'Featured on LaunchAF', enabled: true },
+  { name: 'OutDr', href: 'https://www.outdr.lol/card/5letterwords.se', src: 'https://www.outdr.lol/badge/5letterwords.se.svg?theme=light&style=seal', alt: 'Domain Rating 9 on outdr.lol', enabled: true },
+  { name: 'Launch Orbit', href: 'https://launchorbit.co', src: 'https://launchorbit.co/api/badge?theme=dark&v=10', alt: 'Featured on Launch Orbit', enabled: true },
+  { name: 'Launchpadly', href: 'https://launchpadly.co/startup/5-letter-words-finder?ref=badge', src: 'https://launchpadly.co/embed/badges/startup/5-letter-words-finder.svg?variant=listed-on', alt: 'Launchpadly Startup Directory', enabled: true },
+  { name: 'Indie Showcase', href: 'https://indieshowcase.io', src: 'https://indieshowcase.io/badge/featured-light.svg', alt: 'Featured on Indie Showcase', enabled: true },
+  { name: 'SaaS Cubes', href: 'https://saascubes.com', src: 'https://saascubes.com/images/badges/badge-gold.png', alt: 'Listed on SaaS Cubes', enabled: true },
+  { name: 'FeaturedLane', href: 'https://www.featuredlane.com/tool/5letterwords-5-letter-word-finder?ref=badge', src: 'https://www.featuredlane.com/badge/6741d43be8c4a5105bfda74f-light.svg', alt: '5 Letter Word Finder: Solve and Unscramble Words on FeaturedLane', enabled: true },
+  { name: 'SumoDir', href: 'https://sumodir.com', src: 'https://sumodir.com/badge.png', alt: 'Featured on SumoDir', enabled: true },
+  { name: 'DodoDirectory', href: 'https://dododirectory.com', src: 'https://dododirectory.com/badge-light.png', alt: 'Featured on DodoDirectory', enabled: true },
+  { name: 'Toolso', href: 'https://toolso.ai', src: 'https://toolso.ai/badges/featured-light.svg', alt: 'Featured on Toolso.ai', enabled: true },
+  { name: 'Web Review', href: 'https://web-review.com/go/5letterwords.se', src: 'https://web-review.com/go/5letterwords.se', alt: 'Featured on Web Review', enabled: true },
+  { name: 'MegaLaunch', href: 'https://megalaun.ch', src: 'https://megalaun.ch/badges/featured/asset', alt: 'Featured on MegaLaunch', enabled: true },
+  { name: 'AITrustList', href: 'https://aitrustlist.com/?utm_source=5letterwords.se', src: 'https://aitrustlist.com/badge-light.svg', alt: 'Featured on AITrustList', enabled: true },
+ 
 
+  
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
   { name: 'Forg', href: 'https://forg.to', src: 'https://forg.to/api/badges/shipped/YOUR-SLUG?theme=dark&shape=rounded', alt: '5 Letter Words shipped on Forg', enabled: false, note: SUBMIT_FIRST },
   { name: 'ufind', href: 'https://ufind.best', src: 'https://ufind.best/badges/ufind-best-badge-light.svg', alt: '5 Letter Words featured on ufind.best', width: 136, enabled: false, note: SUBMIT_FIRST },
