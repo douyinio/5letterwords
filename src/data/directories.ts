@@ -119,7 +119,6 @@ export const DIRECTORIES: Directory[] = [
   { name: 'ToolDisk.com', href: 'https://tooldisk.com', src: 'https://tooldisk.com/badge/badge_light.svg', alt: 'Featured on ToolDisk.com', enabled: true },
 
 
-
   
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
   { name: 'Forg', href: 'https://forg.to', src: 'https://forg.to/api/badges/shipped/YOUR-SLUG?theme=dark&shape=rounded', alt: '5 Letter Words shipped on Forg', enabled: false, note: SUBMIT_FIRST },
