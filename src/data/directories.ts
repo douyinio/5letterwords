@@ -112,7 +112,15 @@ export const DIRECTORIES: Directory[] = [
   { name: 'LaunchBuck', href: 'https://launchbuck.com/p/5-letter-word-finder', src: 'https://launchbuck.com/badges/card-light.png', alt: '5 Letter Word Finder — Featured on LaunchBuck', enabled: true },
   { name: 'PeerBear', href: 'https://peerbear.io', src: 'https://peerbear.io/badge-light.svg', alt: 'Sniffed by PeerBear', enabled: true },
 
+  { name: 'ShipNLaunch', href: 'https://www.shipnlaunch.com/', src: 'https://www.shipnlaunch.com/badges/featured-light.svg', alt: 'Featured on ShipNLaunch', enabled: true },
+  { name: 'Rapid Launches', href: 'https://rapidlaunches.com/launch/5-letter-words', src: 'https://rapidlaunches.com/badge/5-letter-words.svg?kind=listed&amp;shape=standard&amp;mode=light&amp;size=m&amp;v=2', alt: 'Listed on Rapid Launches', enabled: true },
+  { name: 'Yo.directory', href: 'https://yo.directory', src: 'https://assets.yo.directory/badges/yo-directory-featured-light.svg', alt: 'Featured on Yo.directory', enabled: true },
+  { name: 'Altimateguide', href: 'https://altimateguide.com', src: 'https://altimateguide.com/badges/badge-light.svg', alt: 'Listed on Altimateguide', enabled: true },
+  { name: 'ToolDisk.com', href: 'https://tooldisk.com', src: 'https://tooldisk.com/badge/badge_light.svg', alt: 'Featured on ToolDisk.com', enabled: true },
 
+
+
+  
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
   { name: 'Forg', href: 'https://forg.to', src: 'https://forg.to/api/badges/shipped/YOUR-SLUG?theme=dark&shape=rounded', alt: '5 Letter Words shipped on Forg', enabled: false, note: SUBMIT_FIRST },
   { name: 'ufind', href: 'https://ufind.best', src: 'https://ufind.best/badges/ufind-best-badge-light.svg', alt: '5 Letter Words featured on ufind.best', width: 136, enabled: false, note: SUBMIT_FIRST },
