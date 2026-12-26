@@ -119,11 +119,20 @@ export const DIRECTORIES: Directory[] = [
   { name: 'ToolDisk.com', href: 'https://tooldisk.com', src: 'https://tooldisk.com/badge/badge_light.svg', alt: 'Featured on ToolDisk.com', enabled: true },
   { name: 'Hypestar', href: 'https://hypestar.org/?utm_source=supporter_badge&amp;utm_medium=referral&amp;utm_campaign=hype_star_badge', src: 'https://hypestar.org/badges/support-hype-star-auto-v2.svg', alt: 'Featured on Hypestar', enabled: true },
   { name: 'Toolcurio', href: 'https://toolcurio.com', src: 'https://toolcurio.com/badge-light.png', alt: 'Featured on Toolcurio', enabled: true },
-
-
-
   { name: 'Webspot', href: 'https://webspot.app', src: 'https://webspot.app/featured-light.svg', alt: 'Featured on Webspot', enabled: true },
+  { name: 'WhatAreYouBuilding.AI', href: 'https://whatareyoubuilding.ai/product/5-letter-words-finder', src: 'https://whatareyoubuilding.ai/api/badge/4cvwPidL50f1MAHjYf0Z.svg', alt: '5 Letter Words Finder on WhatAreYouBuilding.AI', enabled: true },
+  { name: 'SaaS Directory Info', href: 'https://saasdirectoryinfo.com/launch/5-letter-words', src: 'https://saasdirectoryinfo.com/badge/5-letter-words.svg?kind=listed&amp;shape=standard&amp;mode=light&amp;size=m&amp;v=2', alt: '5 Letter Words Finder Listed on SaaS Directory Info', enabled: true },
 
+  { name: 'Piece Press', href: 'https://piecepress.com', src: 'https://piecepress.com/piecepress-badge.svg', alt: 'Published on Piece Press', enabled: true },
+  { name: 'Lede Press', href: 'https://ledepress.com', src: 'https://ledepress.com/ledepress-badge.svg', alt: 'Published on Lede Press', enabled: true },
+  { name: 'Hed Press', href: 'https://hedpress.com', src: 'https://hedpress.com/hedpress-badge.svg', alt: '5 Letter Words Finder Published on Hed Press', enabled: true },
+  { name: 'SaaS Directory Info', href: 'https://listedpress.com', src: 'https://listedpress.com/listedpress-badge.svg', alt: '5 Letter Words Finder Published on Listed Press', enabled: true },
+
+
+
+
+
+  
   
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
   { name: 'Forg', href: 'https://forg.to', src: 'https://forg.to/api/badges/shipped/YOUR-SLUG?theme=dark&shape=rounded', alt: '5 Letter Words shipped on Forg', enabled: false, note: SUBMIT_FIRST },
