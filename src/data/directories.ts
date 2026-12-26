@@ -117,7 +117,12 @@ export const DIRECTORIES: Directory[] = [
   { name: 'Yo.directory', href: 'https://yo.directory', src: 'https://assets.yo.directory/badges/yo-directory-featured-light.svg', alt: 'Featured on Yo.directory', enabled: true },
   { name: 'Altimateguide', href: 'https://altimateguide.com', src: 'https://altimateguide.com/badges/badge-light.svg', alt: 'Listed on Altimateguide', enabled: true },
   { name: 'ToolDisk.com', href: 'https://tooldisk.com', src: 'https://tooldisk.com/badge/badge_light.svg', alt: 'Featured on ToolDisk.com', enabled: true },
+  { name: 'Hypestar', href: 'https://hypestar.org/?utm_source=supporter_badge&amp;utm_medium=referral&amp;utm_campaign=hype_star_badge', src: 'https://hypestar.org/badges/support-hype-star-auto-v2.svg', alt: 'Featured on Hypestar', enabled: true },
+  { name: 'Toolcurio', href: 'https://toolcurio.com', src: 'https://toolcurio.com/badge-light.png', alt: 'Featured on Toolcurio', enabled: true },
 
+
+
+  { name: 'Webspot', href: 'https://webspot.app', src: 'https://webspot.app/featured-light.svg', alt: 'Featured on Webspot', enabled: true },
 
   
   // ---- Listing badges (disabled until the 5letterwords.se listing exists) --------------------------------------
